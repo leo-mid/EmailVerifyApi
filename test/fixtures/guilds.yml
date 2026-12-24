@@ -1,0 +1,16 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  serverId: 1416162099553370152
+  saveRoles: false
+  logEmails: false
+
+two:
+  serverId: 1416162099553387653
+  saveRoles: true
+  logEmails: true
+
+three:
+  serverId: 1416162099553387654
+  saveRoles: true
+  logEmails: false
