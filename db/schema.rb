@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_053534) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_062515) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -26,13 +26,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_053534) do
   end
 
   create_table "guilds", force: :cascade do |t|
-    t.bigint "serverId", null: false
-    t.boolean "saveRoles"
-    t.boolean "logEmails"
+    t.bigint "server_id", null: false
+    t.boolean "save_roles"
+    t.boolean "log_emails"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
-    t.index ["serverId"], name: "index_guilds_on_serverId", unique: true
+    t.bigint "log_channel_id"
+    t.boolean "send_verify_message"
+    t.bigint "verified_role"
+    t.index ["server_id"], name: "index_guilds_on_server_id", unique: true
     t.index ["slug"], name: "index_guilds_on_slug", unique: true
   end
 end

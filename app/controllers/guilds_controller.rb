@@ -26,8 +26,8 @@ class GuildsController < ApplicationController
 
   # PATCH/PUT /guilds/1
   def update
-    if guild_params[:serverId] != @guild.serverId
-      render json: { error: "serverId cannot be changed" }, status: :unprocessable_content
+    if guild_params[:server_id] != @guild.server_id
+      render json: { error: "server_id cannot be changed" }, status: :unprocessable_content
       return
     end
 
