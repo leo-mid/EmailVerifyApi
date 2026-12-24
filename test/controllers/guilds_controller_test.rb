@@ -19,23 +19,23 @@ class GuildsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create guild" do
     assert_difference("Guild.count") do
-      post guilds_url, params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: 2835823572987 } }, headers: @headers, as: :json
+      post guilds_url, params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: 2835823572987 } }, headers: @headers, as: :json
     end
 
     assert_response :created
   end
 
-  test "should not create guild with invalid serverId" do
+  test "should not create guild with invalid server_id" do
     assert_no_difference("Guild.count") do
-      post guilds_url, params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: nil } }, headers: @headers, as: :json
+      post guilds_url, params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: nil } }, headers: @headers, as: :json
     end
 
     assert_response :unprocessable_entity
   end
 
-  test "should not create guild with duplicate serverId" do
+  test "should not create guild with duplicate server_id" do
     assert_no_difference("Guild.count") do
-      post guilds_url, params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: @guild.serverId } }, headers: @headers, as: :json
+      post guilds_url, params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: @guild.server_id } }, headers: @headers, as: :json
     end
 
     assert_response :unprocessable_entity
@@ -47,17 +47,17 @@ class GuildsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update guild" do
-    patch guild_url(@guild), params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: @guild.serverId } }, headers: @headers, as: :json
+    patch guild_url(@guild), params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: @guild.server_id } }, headers: @headers, as: :json
     assert_response :success
   end
 
-  test "should not update guild with invalid serverId" do
-    patch guild_url(@guild), params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: nil } }, headers: @headers, as: :json
+  test "should not update guild with invalid server_id" do
+    patch guild_url(@guild), params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: nil } }, headers: @headers, as: :json
     assert_response :unprocessable_entity
   end
 
-  test "should not update guild with new serverId" do
-    patch guild_url(@guild), params: { guild: { logEmails: @guild.logEmails, saveRoles: @guild.saveRoles, serverId: 2835823572987 } }, headers: @headers, as: :json
+  test "should not update guild with new server_id" do
+    patch guild_url(@guild), params: { guild: { log_emails: @guild.log_emails, save_roles: @guild.save_roles, server_id: 2835823572987 } }, headers: @headers, as: :json
     assert_response :unprocessable_entity
   end
 

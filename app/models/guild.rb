@@ -1,6 +1,6 @@
 class Guild < ApplicationRecord
   extend FriendlyId
-  friendly_id :serverId, use: :slugged
+  friendly_id :server_id, use: :slugged
 
-  validates :serverId, presence: true, uniqueness: true
+  validates :server_id, presence: true, uniqueness: true
 end

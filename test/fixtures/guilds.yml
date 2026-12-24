@@ -1,19 +1,28 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  serverId: 1416162099553370152
-  saveRoles: false
-  logEmails: false
+  server_id: 1416162099553370152
+  save_roles: false
+  log_emails: false
+  log_channel_id:
+  send_verify_message: false
+  verified_role: null
   slug: 1416162099553370152
 
 two:
-  serverId: 1416162099553387653
-  saveRoles: true
-  logEmails: true
+  server_id: 1416162099553387653
+  save_roles: true
+  log_emails: true
+  log_channel_id:
+  send_verify_message: false
+  verified_role: null
   slug: 1416162099553387653
 
 three:
-  serverId: 1416162099553387654
-  saveRoles: true
-  logEmails: false
+  server_id: 1416162099553387654
+  save_roles: true
+  log_emails: false
+  log_channel_id:
+  send_verify_message: false
+  verified_role: null
   slug: 1416162099553387654

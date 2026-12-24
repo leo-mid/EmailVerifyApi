@@ -6,17 +6,17 @@ class GuildTest < ActiveSupport::TestCase
   # end
 
   test "validates serverId not nil" do
-    guild = Guild.new(logEmails: true, saveRoles: true, serverId: nil)
+    guild = Guild.new(log_emails: true, save_roles: true, server_id: nil)
     assert_not guild.valid?
   end
 
   test "validates serverId not unique" do
-    guild = Guild.new(logEmails: true, saveRoles: true, serverId: 1416162099553387653)
+    guild = Guild.new(log_emails: true, save_roles: true, server_id: 1416162099553387653)
     assert_not guild.valid?
   end
 
   test "generates a slug from the name" do
-    guild = Guild.create!(serverId: 1416162099553370151, saveRoles: true, logEmails: true)
+    guild = Guild.create!(server_id: 1416162099553370151, save_roles: true, log_emails: true)
 
     assert_equal "1416162099553370151", guild.slug
   end

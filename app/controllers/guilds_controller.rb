@@ -51,6 +51,6 @@ class GuildsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def guild_params
-      params.expect(guild: [ :serverId, :saveRoles, :logEmails ])
+      params.expect(guild: [ :server_id, :save_roles, :log_emails, :send_verify_message, :verified_role, :log_channel_id ])
     end
 end
