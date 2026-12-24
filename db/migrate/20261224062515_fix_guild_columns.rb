@@ -7,6 +7,5 @@ class FixGuildColumns < ActiveRecord::Migration[8.1]
     add_column :guilds, :log_channel_id, :bigint
     add_column :guilds, :send_verify_message, :boolean
     add_column :guilds, :verified_role, :bigint
-
   end
 end
