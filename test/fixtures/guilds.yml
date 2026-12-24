@@ -4,13 +4,16 @@ one:
   serverId: 1416162099553370152
   saveRoles: false
   logEmails: false
+  slug: 1416162099553370152
 
 two:
   serverId: 1416162099553387653
   saveRoles: true
   logEmails: true
+  slug: 1416162099553387653
 
 three:
   serverId: 1416162099553387654
   saveRoles: true
   logEmails: false
+  slug: 1416162099553387654

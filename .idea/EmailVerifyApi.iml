@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<module version="4">
+<module type="RUBY_MODULE" version="4">
   <component name="FacetManager">
     <facet type="RailsFacetType" name="Ruby on Rails">
       <configuration>
@@ -60,6 +60,7 @@
     <orderEntry type="library" scope="PROVIDED" name="erb (v6.1.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="erubi (v1.13.1, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="et-orbi (v1.4.2, rbenv: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="friendly_id (v5.5.1, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="fugit (v1.14.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="globalid (v1.5.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="i18n (v1.15.2, rbenv: 4.0.10) [gem]" level="project" />
