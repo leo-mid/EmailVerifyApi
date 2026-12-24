@@ -10,8 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 0) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_051944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "guilds", force: :cascade do |t|
+    t.bigint "serverId", null: false
+    t.boolean "saveRoles"
+    t.boolean "logEmails"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["serverId"], name: "index_guilds_on_serverId", unique: true
+  end
 end
