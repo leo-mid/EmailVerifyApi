@@ -9,4 +9,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :guilds
+  resources :accepted_emails, except: [ :create ]
 end

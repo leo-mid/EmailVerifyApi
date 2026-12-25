@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_062515) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_021651) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "accepted_emails", force: :cascade do |t|
+    t.string "domains", default: [], array: true
+    t.bigint "guild_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["guild_id"], name: "index_accepted_emails_on_guild_id"
+  end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
     t.string "slug", null: false
@@ -38,4 +46,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_062515) do
     t.index ["server_id"], name: "index_guilds_on_server_id", unique: true
     t.index ["slug"], name: "index_guilds_on_slug", unique: true
   end
+
+  add_foreign_key "accepted_emails", "guilds"
 end
