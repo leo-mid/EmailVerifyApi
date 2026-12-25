@@ -1,5 +1,5 @@
 class AcceptedEmailsController < ApplicationController
-  before_action :set_accepted_email, only: %i[ show update ]
+  before_action :set_accepted_email, only: %i[ show update add ]
 
   # GET /accepted_emails
   # def index
@@ -30,6 +30,44 @@ class AcceptedEmailsController < ApplicationController
       render json: @accepted_email
     else
       render json: @accepted_email.errors, status: :unprocessable_content
+    end
+  end
+
+  # Put /guilds/1/accepted_emails/1/add
+  # @param String domain
+  def add
+    email = params[:domain]
+    if email.class == String
+      email = email.downcase!
+      email = email.strip!
+      email = email.delete("<@>")
+      @accepted_email.domains << email
+      if @accepted_email.save
+        render json: @accepted_email, status: :created, location: @accepted_email
+      else
+        render json: @accepted_email.errors, status: :unprocessable_content
+      end
+    else
+      render json: { error: "Invalid domain" }, status: :unprocessable_content
+    end
+  end
+
+  # PUT /guilds/1/accepted_emails/1/remove
+  # @param String domain
+  def remove
+    email = params[:domain]
+    if email.class == String
+      email = email.downcase!
+      email = email.strip!
+      email = email.delete("<@>")
+      @accepted_email.domains.delete(email)
+      if @accepted_email.save
+        render json: @accepted_email, status: :created, location: @accepted_email
+      else
+        render json: @accepted_email.errors, status: :unprocessable_content
+      end
+    else
+      render json: { error: "Invalid domain" }, status: :unprocessable_content
     end
   end
 

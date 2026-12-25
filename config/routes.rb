@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :guilds do
-    resources :accepted_emails, except: [ :create, :index, :destroy ]
+    resources :accepted_emails, except: [ :create, :index, :destroy ] do
+      put :remove
+      put :add
+    end
   end
 end
