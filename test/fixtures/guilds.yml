@@ -1,6 +1,7 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  id: 1
   server_id: 1416162099553370152
   save_roles: false
   log_emails: false
@@ -10,6 +11,7 @@ one:
   slug: 1416162099553370152
 
 two:
+  id: 2
   server_id: 1416162099553387653
   save_roles: true
   log_emails: true
@@ -19,6 +21,7 @@ two:
   slug: 1416162099553387653
 
 three:
+  id: 3
   server_id: 1416162099553387654
   save_roles: true
   log_emails: false

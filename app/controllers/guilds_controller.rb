@@ -16,8 +16,10 @@ class GuildsController < ApplicationController
   # POST /guilds
   def create
     @guild = Guild.new(guild_params)
+    @accepted_email = @guild.accepted_emails.new
 
     if @guild.save
+      @accepted_email.save
       render json: @guild, status: :created, location: @guild
     else
       render json: @guild.errors, status: :unprocessable_content

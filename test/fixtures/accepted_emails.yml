@@ -1,7 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  domains: MyString
+  domains: ["gmail.com", "proton.me"]
+  guild_id: 1
 
 two:
-  domains: MyString
+  domains: ["proton.me", "gmail.com", "rit.edu"]
+  guild_id: 2

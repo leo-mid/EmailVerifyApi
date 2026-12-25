@@ -1,12 +1,12 @@
 class AcceptedEmailsController < ApplicationController
-  before_action :set_accepted_email, only: %i[ show update destroy ]
+  before_action :set_accepted_email, only: %i[ show update ]
 
   # GET /accepted_emails
-  def index
-    @accepted_emails = AcceptedEmail.all
-
-    render json: @accepted_emails
-  end
+  # def index
+  #   @accepted_emails = AcceptedEmail.all
+  #
+  #   render json: @accepted_emails
+  # end
 
   # GET /accepted_emails/1
   def show
@@ -34,9 +34,9 @@ class AcceptedEmailsController < ApplicationController
   end
 
   # DELETE /accepted_emails/1
-  def destroy
-    @accepted_email.destroy!
-  end
+  # def destroy
+  #   @accepted_email.destroy!
+  # end
 
   private
     # Use callbacks to share common setup or constraints between actions.

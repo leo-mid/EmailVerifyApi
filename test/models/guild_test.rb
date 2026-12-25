@@ -24,4 +24,8 @@ class GuildTest < ActiveSupport::TestCase
   test "can be found by slug" do
     assert_equal guilds(:one), Guild.friendly.find("1416162099553370152")
   end
+
+  test "has one accepted email" do
+    assert_equal accepted_emails(:one), guilds(:one).accepted_email
+  end
 end
